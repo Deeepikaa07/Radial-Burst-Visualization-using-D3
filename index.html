@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Radial Art Galaxy</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      background: #0b0c10;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow-y: auto;
+
+    }
+
+    h1, h2 {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      z-index: 10;
+      font-weight: 500;
+    }
+    h1 {
+      top: 20px;
+      font-size: 35px;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+    h2 {
+      top: 70px;
+      font-size: 20px;
+      color: #cccccc;
+      font-weight: 300;
+    }
+    h3{
+      color: #ffd1dc;
+      text-align: center;
+      font-size: 28px;
+    }
+    h{
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      z-index: 10;
+      font-weight: 500;
+      top: 70px;
+      font-size: 20px;
+      color: #cccccc;
+      font-weight: 300;
+
+    }
+    .controls {
+      position: absolute;
+      top: 120px;
+      left: 20px;
+      z-index: 20;
+      font-size: 14px;
+      color: #ffd1dc;
+    }
+    .controls label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      font-size: 18px;
+    }
+    .controls select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      font-size: 14px;
+      background-color: #0b0c10;
+      color: #ffd1dc;
+    }
+    svg {
+      width: 100vw;
+      height: 125vh;
+      margin-top: 100px;
+    }
+    .tooltip {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      white-space: pre-line;
+    }
+    .legend {
+      position: absolute;
+      right: 20px;
+      top: 130px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #ffd1dc;
+      z-index: 20;
+      background: #0b0c10;
+      padding: 10px;
+      border-radius: 8px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .legend-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+    .legend div {
+      display: flex;
+      align-items: center;
+    }
+    .legend span {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+      border-radius: 3px;
+    }
+    .description {
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+    .glow-title {
+        position: absolute;
+        width: 100%;
+        top: 20px;
+        text-align: center;
+        font-size: 42px;
+        font-weight: 700;
+        color: #ffd1dc;
+        letter-spacing: 1px;
+        text-shadow:
+          0 0 2px #f0a6b7,
+          0 0 4px rgba(171, 100, 100, 0.3)
+        z-index 10;
+      }
+
+    .intro-line {
+      position: absolute;
+      width: 100%;
+      top: 58px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 500;
+      color: #ffd1dc;
+      font-style: italic;
+      z-index: 10;
+    }
+
+    .glow-subtitle {
+      position: absolute;
+      width: 100%;
+      top: 110px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 300;
+      color: #ffd1dc;
+      text-shadow:
+        0 0 2px rgba(255, 255, 255, 0.2),
+        0 0 4px rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+
+
+  </style>
+</head>
+<body>
+  <h1 class="glow-title">Radial Art Galaxy</h1>
+  <p class="intro-line">Deepikaa Anjan Kumar - danjanku@asu.edu</p>
+  <h2 class="glow-subtitle">Explore 754 artworks by artist, movement, price, and creation year</h2>
+
+  <div class="controls">
+    <label for="artistFilter">Select Artist</label>
+    <select id="artistFilter">
+      <option value="All">All Artists</option>
+    </select>
+  </div>
+
+  <div class="legend" id="legend">
+    <div class="legend-title">Movement</div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <svg></svg>
+
+  <div class="description custom-description">
+    <h3>Visualization Breakdown</h3>
+    <p>This visualization shows a meticulously curated set of 754 paintings as a vibrant, galaxy-like display, with each stroke emitting like a beam of artistic data energy, and making a cosmic constellation of creativity.</p>
+  
+    <p><strong>Visual Marks</strong>
+      <ul>
+        <li>Each painting is shown as one radiating line, developing from the center to represent its unique position in the data world.</li>
+      </ul>
+    </p>
+  
+    <p><strong>Visual Encoding (Channels)</strong>
+      <ul>
+        <li><strong>Angle</strong>: Corresponds to the artist's index, uniformly distributed along the radial axis.</li>
+        <li><strong>Length</strong>: Varies with artwork price—more expensive works extend further.</li>
+        <li><strong>Radial Distance</strong>: Is proportional to the artwork's creation year, with newer work placed further out.</li>
+        <li><strong>Color</strong>: Symbolizes the art school, using a typical color per style or genre.</li>
+        <li><strong>Stroke Width</strong>: Dynamically adjusted during interactions to emphasize selected or hovered data points.</li>
+      </ul>
+    </p>
+  
+    <p><strong>User Interaction Features</strong>
+      <ul>
+        <li>Hovering a contextual tooltip displays with title, artist, year, price, and movement.</li>
+        <li>A dropdown list enables artist filtering to support focused inquiry.</li>
+        <li>A sidebar legend enables deciphering of the artistic school color code.</li>
+        <li>Subtle animations give the visualization a pulsating, living appearance, maximizing visual interest and flow.</li>
+      </ul>
+    </p>
+  
+    <h3>Visualization Type & Justification</h3>
+    <p>The visualization is of the Combinatorial class of distinct visualizations based on its fusion of a variety of design paradigms:
+    <ul>
+    <li>A <em>radial composition</em> that effectively represents temporal flow and groups artists in a circular axis.</li>
+    <li><em>Unique line-based glyphs</em> encoding several attributes like price, year, and style into a single visual element.</li>
+    <li><em>Interactive layers</em> facilitating multiple user interaction through filtering, hovering, and dynamic feedback.</li>
+    </ul>
+    Shatter traditional charts such as bar or scatter plots, the radial visualization provides a multidimensional space for storytelling. It beautifully balances aesthetic expressiveness and analytic richness, and the viewer gets to find artwork trends, value distributions, and temporal evolution all in one cohesive, visually impactful package.
+    </p>
+  </div>  
+
+  <script>
+    const w = window.innerWidth, height = window.innerHeight;
+    const svg = d3.select("svg").append("g").attr("transform", `translate(${w / 2}, ${height / 2 + 100})`);
+    const ToolTip = d3.select("#tooltip");
+
+    const rgrp = svg.append("g").lower();
+    function cr(radiusStart, radiusEnd, duration) {
+      const r = rgrp.append("circle") .attr("r", radiusStart) .attr("fill", "none") .attr("stroke", "white") .attr("stroke-opacity", 0.1) .attr("stroke-width", 1);
+      function effects() {
+        r
+          .attr("r", radiusStart) .attr("stroke-opacity", 0.5)  .attr("r", radiusEnd) .attr("stroke-opacity", 0)
+          .on("end", effects) .transition() .duration(duration) .ease(d3.easeCubicOut);}
+      effects();}
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => cr(10, 400, 4000), i * 1300);}
+
+    d3.csv("artDataset.csv").then(raw => {
+      const parsed = raw.map(d => {
+        const yrmatch = d.yearCreation?.match(/\d{4}/);
+        const year = yrmatch ? +yrmatch[0] : 2000;
+        const price = parseFloat(d.price?.replace(/[^\d.]/g, '')) || 0;
+        return {
+          artist: d.artist || "Unknown",
+          title: d.title,
+          movement: d.movement || "Other",
+          year: year,
+          price: price};});
+
+      const d = parsed.filter(d => d.artist && d.title);
+      const artsts = Array.from(new Set(d.map(d => d.artist))).sort();
+      const mvmts = Array.from(new Set(d.map(d => d.movement))).sort();
+      const color = d3.scaleOrdinal(d3.schemeTableau10).domain(mvmts);
+
+      artsts.forEach(artist => {d3.select("#artistFilter").append("option").text(artist).attr("value", artist);});
+
+      const legend = d3.select("#legend");
+      mvmts.forEach(m => {legend.append("div").html(`<span style="background:${color(m)};"></span>${m}`);});
+
+      const yrexnt = d3.extent(d, d => d.year);
+      const prexnt = d3.extent(d, d => d.price);
+      const anglescle = d => (artsts.indexOf(d.artist) / artsts.length) * 2 * Math.PI;
+      const rscle = d => 100 + ((d.year - yrexnt[0]) / (yrexnt[1] - yrexnt[0])) * 300;
+      const lenscle = d => 10 + ((d.price - prexnt[0]) / (prexnt[1] - prexnt[0])) * 80;
+
+      let sltdartsts = "All";
+
+      const lines = svg.selectAll("line") .data(d) .join("line")  .attr("stroke", d => color(d.movement)) .attr("stroke-width", 1.2)
+      .attr("opacity", 0.6) .attr("x1", 0) .attr("y1", 0) .attr("x2", 0) .attr("y2", 0);
+
+      const actvelns = svg.selectAll("line");
+
+      d3.timer((elapsed) => {
+        actvelns
+          .attr("x2", d => {
+            const a = anglescle(d);
+            const base = rscle(d) + lenscle(d);
+            const flap = 10 * Math.sin((elapsed / 1000) + a * 2);
+            return (base + flap) * Math.cos(a);})
+          .attr("y2", d => {
+            const a = anglescle(d);
+            const base = rscle(d) + lenscle(d);
+            const flap = 10 * Math.sin((elapsed / 1000) + a * 2);
+            return (base + flap) * Math.sin(a);});});
+
+      actvelns
+        .on("mouseover", (event, d) => {
+          ToolTip.transition().duration(200).style("opacity", 1);
+          ToolTip.html(
+            `Art Title:  ${d.title}<br>
+            Artist: ${d.artist}<br>
+            Year: ${d.year}<br>
+            Price: $${d.price}<br>
+            Movement: ${d.movement}`
+          )
+          .style("left", (event.pageX + 15) + "px")
+          .style("top", (event.pageY - 30) + "px");
+        })
+        .on("mouseout", () => {
+          if (sltdartst !== "All") {
+            shwToolTipfrArtst(sltdartst);
+          } else {
+            ToolTip.transition().duration(200).style("opacity", 0);
+          }
+        });
+
+      function shwToolTipfrArtst(artist) {
+        const fltrd = d.filter(d => d.artist === artist);
+        const txt = fltrd.map(d =>
+          `Art Title:  ${d.title}\nArtist: ${d.artist}\nYear: ${d.year}\nPrice: $${d.price}\nMovement: ${d.movement}`
+        ).join('\n\n');
+        ToolTip.transition().duration(200).style("opacity", 1);
+        ToolTip.html(txt.replace(/\n/g, "<br>")) .style("left", "20px") .style("top", "250px");}
+
+      d3.select("#artistFilter").on("change", () => {
+        sltdartst = d3.select("#artistFilter").property("value");
+        actvelns.transition().duration(500)
+          .attr("stroke-width", d => sltdartst === "All" ? 1.2 : (d.artist === sltdartst ? 3.5 : 0.3))
+          .attr("opacity", d => sltdartst === "All" ? 0.6 : (d.artist === sltdartst ? 1 : 0.1));
+        if (sltdartst !== "All") {
+          shwToolTipfrArtst(sltdartst);
+        } else {
+          ToolTip.transition().duration(200).style("opacity", 0);}});});
+  </script>
+</body>
+</html>
