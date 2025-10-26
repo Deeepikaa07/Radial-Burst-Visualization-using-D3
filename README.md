@@ -5,7 +5,7 @@ It transforms multidimensional data into a visually striking starburst pattern â
 
 The goal is to create a **visually engaging and data-rich piece** that communicates relationships and magnitudes through color, direction, and distance.
 
-![Radial Burst Visualization](favicon.png)
+![Radial Burst Visualization](Image.png)
 
 ---
 
