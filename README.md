@@ -1,39 +1,99 @@
-# Homework #5: Custom Visualization Design
+# 🌌 Radial Burst Visualization — Custom D3.js Design
 
-In this homework, you will create a custom visualization that goes beyond the "common chart types" that you already exist. **This assignment is worth 10 points.**
+This project presents a **custom radial burst visualization** created using **D3.js (v7)**.  
+It transforms multidimensional data into a visually striking starburst pattern — designed as a **museum exhibit visualization** that combines artistic and analytical storytelling.
 
-The audience for this visualization is visitors to a musuem. The goal is to create a visually interesting and informative visualization graphic/infographic exhibit that communicates (some or all of) the dataset effectively and in a creative manner to the museum visitors.
+The goal is to create a **visually engaging and data-rich piece** that communicates relationships and magnitudes through color, direction, and distance.
 
-There are five datasets available for this homework (choose one).
+![Radial Burst Visualization](favicon.png)
 
-* Shark Attacks ([source](https://www.kaggle.com/datasets/felipeesc/shark-attack-dataset))
-* Near Earth Comets ([source](https://www.kaggle.com/datasets/nasa/near-earth-comets))
-* SpongeBob SquarePants Character Dataset ([source](https://www.kaggle.com/datasets/myticalcat/spongebob-squarepants-character-dataset))
-* Top Influencers Crushing On Instagram ([source](https://www.kaggle.com/datasets/whenamancodes/top-200-influencers-crushing-on-instagram))
-* Art Prices ([source](https://www.kaggle.com/datasets/flkuhm/art-price-dataset))
-  * Use the artDataset.csv file if you choose this dataset. There is a corresponding artDataset folder that contains images of these data points, but if you wish to include images from that as part of your homework, please do not make your submission repository bigger than 10-15 MB.
+---
 
-## Requirements
+## 🎨 Overview
 
-* Create a page `index.html` in this repostory for storing your visualization. You'll also want to include your chosen dataset in your submitted repository.
-    * You are allowed to modify/transform the base dataset as well. If you do this, you only need to submit the dataset files used in your submission (you don't have to submit the raw/original data files).
-* Create a unique, D3-based visualization graphic (or infographic) that is not simply an existing technique or D3 block. 
-    * Your visualization should be a "Custom" viusalization, as defined by the [Defining Custom Data Visualization](https://medium.com/@Elijah_Meeks/defining-custom-data-visualization-c20a64746d08) article and our corresponding lecture. In other words, it should be either a "modded," "combinatorial," or "novel" graphic.
-    * You may import existing code, but you must document exactly what modifications you make in your writeup, and you should _substantially_ change any imported code that you build upon. If you're unsure what constitutes substantial, talk to the TA.
-* You must visualize at least three different attributes in your museum exhibit. 
-    * If you choose to represent the data spatially (e.g., using the lat/long coordinates in the data files, or if you create lat/long coordinates as a derived attribute), this counts as one attribute, so you need at least two more attributes in your exhibit.
-* You are not required to visualize _all_ of the given data. You may focus on a specific topic or question that you want to address, and therefore you might only need to look at a subset of the data (attributes or items) to answer it. If you only want to visualize a subset of the dataset, you must include at least 30 data points (and these must be chosen in a way that helps to support your museum exhibit's story).
-* You can reference the "Custom Visualization" lecture for some inspiration ideas. Another approach for creating a unique visualization is to create custom glyphs. Here are some examples that can provide inspiration.
-    * [lalettura](http://giorgialupi.com/lalettura)
-    * [film flowers](http://sxywu.com/filmflowers/)
-    * [Visualizing Painter's Lives](http://giorgialupi.com/visualizing-painters-lives)
-    * [How's life?](http://www.oecdbetterlifeindex.org/#/31111111111)
-    * [Where the Wild Bees Are](https://www.scientificamerican.com/article/where-the-wild-bees-are/)
-    * [Giorgia Lupi and Stefanie Posavec’s Life Data Visualizations](https://www.moma.org/magazine/articles/309)
-    * [The Metropolitan Museum Partnership 2019](https://parsons.nyc/met-museum-2019/)
-* You may choose to create either a static or interactive exhibit.
-* Above or below your chart, have a title and include a short description that explains your design (marks, channels, interactions). Below that description, state which category of "Custom Visualization" your submission falls into (either modded, combinatorial, or novel), and explain why it does.
-* If you created your visualization by modified an existing D3 block or example, also provide a link to the original source code and describe (in detail) how you modified it to create your chart.
-* When you finish your 'exhibit', take a screenshot of your page and name it `asurite.png` after your ASURITE. (For example, mine would be `cbryan16.png`.) Include this png file in the base folder of your submission.
+The **Radial Burst Visualization** transforms dataset attributes into a set of radiating lines (or “rays”) extending from a central point.  
+Each line encodes multiple data attributes using:
 
-You are free (and encouraged!) to be creative on this assignment, including the use of abstract, artistic, thematic, esoteric, evocative, atmospheric, and illustrative designs. Don't submit just a basic D3 block (bar chart, scatterplot, pie/donut chart, line chart, node-link diagram, tree, etc.), or you'll receive a 0 on this assignment. Especially creative or interesting submissions are eligible for up to 2 points extra credit.
+- **Angle** → categorical grouping or identity  
+- **Length** → quantitative measure (e.g., magnitude, size, or count)  
+- **Color** → attribute intensity or category  
+
+This visualization style blends **data art** and **information design**, encouraging museum visitors to explore complex data through form and color.
+
+---
+
+## 🧠 Design Concept
+
+Each data point is represented as a line extending outward from the center.  
+The visualization encodes three dimensions of information:
+
+| Visual Element | Data Attribute | Description |
+|----------------|----------------|--------------|
+| **Angle** | Categorical variable | Determines the direction of each line |
+| **Length** | Quantitative variable | Indicates numerical magnitude |
+| **Color** | Attribute or category | Represents grouping or value intensity |
+
+This creates a symmetric, radial visual that feels both scientific and artistic — resembling an explosion, a starburst, or a sunburst of data.
+
+---
+
+## 🧩 Custom Visualization Type
+
+**Category:** *Novel Visualization*
+
+This design does not replicate any standard chart type (e.g., bar, line, scatterplot).  
+It combines geometric symmetry and visual abstraction to communicate data intuitively — falling under the **“Novel”** category of custom visualization design.
+
+---
+
+## ⚙️ Implementation Details
+
+### Built With
+- **D3.js v7** — Data visualization library for drawing and animating SVG elements  
+- **JavaScript (ES6)** — Logic and data binding  
+- **HTML / CSS** — Layout and styling  
+
+### Core Steps
+1. Load and parse the dataset.  
+2. Map data attributes to angular, radial, and color dimensions.  
+3. Generate SVG lines radiating from the center using polar coordinates.  
+4. Apply D3 transitions for animation and smooth updates.  
+5. Add interactivity (hover, filter, or rotation if desired).  
+
+Example snippet:
+```js
+const lines = svg.selectAll("line")
+  .data(data)
+  .enter()
+  .append("line")
+  .attr("x1", 0)
+  .attr("y1", 0)
+  .attr("x2", d => Math.cos(d.angle) * d.length)
+  .attr("y2", d => Math.sin(d.angle) * d.length)
+  .attr("stroke", d => colorScale(d.value))
+  .attr("stroke-width", 1.2)
+  .attr("opacity", 0.9);
+```
+
+---
+
+## 🖼️ Design Rationale
+
+The **Radial Burst Visualization** is intended for **museum audiences** — blending aesthetics and information.  
+The design prioritizes:
+- **Symmetry** and **color harmony** for visual appeal  
+- **Dense data representation** without clutter  
+- **Motion and variation** for engagement  
+
+This visualization encourages viewers to interpret patterns such as density, symmetry, and variation through the lens of art and science.
+
+---
+
+## 🖋️ Author Notes
+
+- Developed as part of a creative D3.js exploration into **nontraditional data visualization**.  
+- Combines **polar coordinate systems**, **color theory**, and **transition design**.  
+- Designed for **museum and public display** contexts.
+
+---
+
